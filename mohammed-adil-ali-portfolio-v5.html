@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mohammed Adil Ali — Data Analyst Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#0A0A0A;
+    --panel:#141414;
+    --ink:#F5F5F2;
+    --ink-soft:#B7B6B0;
+    --line:#2A2A28;
+    --teal:#5FA8A6;
+    --teal-deep:#3E7C7B;
+    --amber:#D9A94A;
+    --amber-soft:#2B2418;
+    --side-bg:#000000;
+    --side-bg-2:#0D0D0D;
+    --side-text:#B7B6B0;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper); color:var(--ink); font-family:'Inter', sans-serif;
+    line-height:1.6; -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--amber-soft); color:var(--ink);}
+  a{color:inherit; text-decoration:none;}
+  a:focus-visible, button:focus-visible{outline:2px solid var(--teal); outline-offset:3px;}
+  @media (prefers-reduced-motion: reduce){ *{animation:none !important; transition:none !important;} }
+
+  .layout{display:grid; grid-template-columns:300px 1fr; min-height:100vh; box-shadow:0 0 40px rgba(14,22,38,0.06);}
+  @media (max-width:860px){ .layout{grid-template-columns:1fr;} }
+
+  /* ---------- SIDEBAR ---------- */
+  .sidebar{
+    background:linear-gradient(175deg, var(--side-bg) 0%, var(--side-bg-2) 100%);
+    color:var(--side-text);
+    padding:44px 32px; position:sticky; top:0; height:100vh; overflow-y:auto;
+    border-top:3px solid var(--amber);
+  }
+  @media (max-width:860px){ .sidebar{position:relative; height:auto; padding:40px 28px;} }
+
+  .avatar{
+    width:104px; height:104px; border-radius:50%;
+    background:linear-gradient(155deg, var(--amber), var(--teal));
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Fraunces', serif; font-size:36px; color:#0E1626; font-weight:600;
+    margin-bottom:22px; box-shadow:0 0 0 4px rgba(255,255,255,0.06);
+  }
+  .side-name{font-family:'Fraunces', serif; font-size:26px; font-weight:500; color:#fff; line-height:1.15;}
+  .side-role{font-family:'JetBrains Mono', monospace; font-size:13px; color:var(--amber); margin-top:8px;}
+
+  .side-meta{margin-top:28px; border-top:1px solid rgba(255,255,255,0.1); padding-top:22px;}
+  .side-meta-row{margin-bottom:14px; font-size:13.5px;}
+  .side-meta-label{
+    display:block; font-family:'JetBrains Mono', monospace; font-size:10.5px;
+    letter-spacing:0.08em; text-transform:uppercase; color:#7C8189; margin-bottom:3px;
+  }
+  .side-meta-row a{border-bottom:1px solid rgba(255,255,255,0.2);}
+  .side-meta-row a:hover{border-color:var(--amber); color:var(--amber);}
+
+  .side-skills{margin-top:28px; border-top:1px solid rgba(255,255,255,0.1); padding-top:22px;}
+  .side-skills h3{font-family:'JetBrains Mono', monospace; font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:#7C8189; margin-bottom:14px;}
+  .skill-tag-list{display:flex; flex-wrap:wrap; gap:8px;}
+  .skill-tag{
+    font-family:'JetBrains Mono', monospace; font-size:11.5px; padding:6px 10px;
+    border:1px solid rgba(255,255,255,0.14); border-radius:6px; color:#E2E0D8;
+    transition:border-color 0.15s ease, color 0.15s ease;
+  }
+  .skill-tag:hover{border-color:var(--amber); color:var(--amber);}
+
+  .side-nav{margin-top:32px; border-top:1px solid rgba(255,255,255,0.1); padding-top:22px;}
+  .side-nav ul{list-style:none; display:flex; flex-direction:column; gap:4px;}
+  .side-nav a{
+    font-family:'JetBrains Mono', monospace; font-size:13px; padding:9px 10px; border-radius:6px;
+    display:block; color:#B9B7AE; transition:background 0.15s ease, color 0.15s ease;
+  }
+  .side-nav a:hover{background:rgba(255,255,255,0.06); color:#fff;}
+  .side-nav a .n{color:var(--amber); margin-right:8px;}
+
+  /* ---------- MAIN ---------- */
+  main{padding:0;}
+  .section{padding:74px 48px; border-bottom:1px solid var(--line); max-width:760px;}
+  @media (max-width:640px){ .section{padding:56px 26px;} }
+  .sec-label{font-family:'JetBrains Mono', monospace; font-size:12.5px; color:var(--ink-soft); text-transform:uppercase; letter-spacing:0.08em; margin-bottom:10px;}
+  .sec-title{font-family:'Fraunces', serif; font-weight:500; font-size:clamp(28px,4vw,38px); margin-bottom:24px;}
+
+  /* HOME */
+  #home{padding-top:90px;}
+  .home-eyebrow{
+    font-family:'JetBrains Mono', monospace; font-size:13px; color:var(--teal-deep);
+    display:flex; align-items:center; gap:10px; margin-bottom:22px;
+  }
+  .dot{width:7px; height:7px; border-radius:50%; background:var(--teal); display:inline-block; animation:pulse 2.4s ease-in-out infinite;}
+  @keyframes pulse{0%,100%{opacity:1;} 50%{opacity:0.35;}}
+  #home h1{font-family:'Fraunces', serif; font-weight:500; font-size:clamp(38px,6vw,58px); line-height:1.06; max-width:14ch;}
+  #home h1 em{font-style:italic; color:var(--teal-deep);}
+  .home-sub{font-family:'JetBrains Mono', monospace; font-size:15px; color:var(--amber); margin-top:16px;}
+  .home-lede{max-width:52ch; color:var(--ink-soft); font-size:16.5px; margin-top:18px;}
+  .home-ctas{margin-top:30px; display:flex; gap:12px; flex-wrap:wrap;}
+  .btn{font-family:'JetBrains Mono', monospace; font-size:13px; padding:12px 20px; border-radius:8px; display:inline-flex; align-items:center; gap:8px; transition:transform 0.15s ease, box-shadow 0.15s ease;}
+  .btn-primary{background:var(--teal-deep); color:#fff; box-shadow:0 10px 20px -10px rgba(43,89,88,0.6);}
+  .btn-primary:hover{background:var(--teal); transform:translateY(-1px);}
+  .btn-outline{border:1px solid var(--line); color:var(--ink);}
+  .btn-outline:hover{border-color:var(--teal); color:var(--teal-deep);}
+
+  /* ABOUT */
+  .about-text p{color:var(--ink-soft); font-size:16px; margin-bottom:16px; max-width:60ch;}
+  .about-facts{margin-top:28px; display:grid; grid-template-columns:1fr 1fr; gap:12px 24px;}
+  @media (max-width:480px){ .about-facts{grid-template-columns:1fr;} }
+  .about-facts div{font-size:14px;}
+  .about-facts .k{font-family:'JetBrains Mono', monospace; font-size:11px; text-transform:uppercase; letter-spacing:0.06em; color:var(--ink-soft); display:block; margin-bottom:2px;}
+
+  /* RESUME (timeline) */
+  .timeline{border-left:2px solid var(--line); margin-left:6px;}
+  .t-item{position:relative; padding:0 0 32px 28px;}
+  .t-item:last-child{padding-bottom:0;}
+  .t-item::before{content:''; position:absolute; left:-7px; top:4px; width:12px; height:12px; border-radius:50%; background:var(--paper); border:2px solid var(--teal);}
+  .t-date{font-family:'JetBrains Mono', monospace; font-size:11.5px; color:var(--amber); text-transform:uppercase; letter-spacing:0.05em;}
+  .t-title{font-family:'Fraunces', serif; font-size:19px; font-weight:500; margin-top:4px;}
+  .t-org{color:var(--ink-soft); font-size:14px; margin-top:2px;}
+  .t-extra{margin-top:8px; font-size:13.5px; color:var(--teal-deep); font-family:'JetBrains Mono', monospace;}
+
+  .subhead{font-family:'JetBrains Mono', monospace; font-size:12.5px; text-transform:uppercase; letter-spacing:0.08em; color:var(--ink-soft); margin:38px 0 16px;}
+  .subhead:first-of-type{margin-top:0;}
+
+  /* PROJECTS */
+  .project{background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:28px 26px; margin-bottom:20px; box-shadow:0 10px 24px -18px rgba(14,22,38,0.35); transition:transform 0.18s ease, box-shadow 0.18s ease;}
+  .project:hover{transform:translateY(-2px); box-shadow:0 16px 32px -16px rgba(14,22,38,0.28);}
+  .project-head{display:flex; justify-content:space-between; align-items:flex-start; gap:14px; flex-wrap:wrap;}
+  .project-title{font-family:'Fraunces', serif; font-weight:500; font-size:20px;}
+  .project-link{font-family:'JetBrains Mono', monospace; font-size:12px; color:var(--teal-deep); border-bottom:1px solid var(--teal); white-space:nowrap; padding-top:5px;}
+  .project-link:hover{color:var(--amber); border-color:var(--amber);}
+  .stat-row{display:flex; gap:8px; flex-wrap:wrap; margin:14px 0 16px;}
+  .stat{background:var(--amber-soft); color:var(--amber); font-family:'JetBrains Mono', monospace; font-size:11.5px; padding:5px 11px; border-radius:6px; font-weight:600; border:1px solid rgba(217,169,74,0.25);}
+  .project p.desc{color:var(--ink-soft); font-size:14.5px;}
+  .project ul{padding-left:18px; color:var(--ink-soft); font-size:14.5px; margin-top:10px;}
+  .project li{margin-bottom:7px;}
+  .project li::marker{color:var(--teal);}
+
+  /* CONTACT */
+  .contact-grid{display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-top:8px;}
+  @media (max-width:480px){ .contact-grid{grid-template-columns:1fr;} }
+  .c-card{background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:20px 22px;}
+  .c-card .k{font-family:'JetBrains Mono', monospace; font-size:11px; text-transform:uppercase; letter-spacing:0.06em; color:var(--ink-soft); display:block; margin-bottom:6px;}
+  .c-card .v{font-size:15px;}
+  .c-card .v a:hover{color:var(--teal-deep);}
+  footer.foot{padding:36px 48px; font-family:'JetBrains Mono', monospace; font-size:12px; color:var(--ink-soft);}
+  @media (max-width:640px){ footer.foot{padding:30px 26px;} }
+</style>
+</head>
+<body>
+
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="avatar">MA</div>
+    <div class="side-name">Mohammed Adil Ali</div>
+    <div class="side-role">Data Analyst</div>
+
+    <div class="side-meta">
+      <div class="side-meta-row"><span class="side-meta-label">Location</span> Hyderabad, Telangana, India</div>
+      <div class="side-meta-row"><span class="side-meta-label">Email</span> <a href="mailto:mohammedadilalit@gmail.com">mohammedadilalit@gmail.com</a></div>
+      <div class="side-meta-row"><span class="side-meta-label">Phone</span> <a href="tel:+916301466322">+91 6301466322</a></div>
+      <div class="side-meta-row"><span class="side-meta-label">LinkedIn</span> <a href="https://linkedin.com/in/mohammed-adil-ali-315739372" target="_blank" rel="noopener">/mohammed-adil-ali</a></div>
+      <div class="side-meta-row"><span class="side-meta-label">GitHub</span> <a href="https://github.com/mohammedadilalit-del" target="_blank" rel="noopener">/mohammedadilalit-del</a></div>
+    </div>
+
+    <div class="side-skills">
+      <h3>Toolkit</h3>
+      <div class="skill-tag-list">
+        <span class="skill-tag">SQL Server</span>
+        <span class="skill-tag">Power BI</span>
+        <span class="skill-tag">Excel</span>
+        <span class="skill-tag">Python</span>
+        <span class="skill-tag">Pandas</span>
+        <span class="skill-tag">DAX</span>
+      </div>
+    </div>
+
+    <nav class="side-nav">
+      <ul>
+        <li><a href="#home"><span class="n">01</span>Home</a></li>
+        <li><a href="#about"><span class="n">02</span>About</a></li>
+        <li><a href="#resume"><span class="n">03</span>Resume</a></li>
+        <li><a href="#projects"><span class="n">04</span>Projects</a></li>
+        <li><a href="#contact"><span class="n">05</span>Contact</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <main>
+
+    <section id="home" class="section" style="border-bottom:1px solid var(--line);">
+      <div class="home-eyebrow"><span class="dot"></span> OPEN TO WORK — FRESHER DATA ANALYST ROLES</div>
+      <h1>Turning raw tables into <em>clear decisions.</em></h1>
+      <div class="home-sub">SQL Server · Power BI · Excel · Python</div>
+      <p class="home-lede">Microsoft-certified Data Analyst skilled in SQL Server, Power BI, Excel, and Python — experienced in building dashboards, writing SQL queries, and turning raw data into clear business insight.</p>
+      <div class="home-ctas">
+        <a class="btn btn-primary" href="mailto:mohammedadilalit@gmail.com">Email me →</a>
+        <a class="btn btn-outline" href="Mohammed_Adil_Ali_Resume.pdf" target="_blank" rel="noopener">Download Resume</a>
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <div class="sec-label">02 — About</div>
+      <div class="sec-title">Who I am</div>
+      <div class="about-text">
+        <p>I'm a Business Analytics graduate building my career as a Data Analyst — comfortable moving between SQL Server, Power BI, Excel, and Python depending on what a problem calls for. I like the part of the job where a messy dataset turns into three clean numbers a manager can actually act on.</p>
+        <p>I'm currently a fresher looking for my first full-time Data Analyst role, and I've been building that readiness through Microsoft and IBM certifications and two end-to-end projects — one on customer segmentation, one on credit risk — both worked from raw data through to insight.</p>
+      </div>
+      <div class="about-facts">
+        <div><span class="k">Profile</span>Data Analyst (Fresher)</div>
+        <div><span class="k">Education</span>B.Com, Business Analytics</div>
+        <div><span class="k">BI Tools</span>Power BI</div>
+        <div><span class="k">Languages</span>English, Hindi</div>
+      </div>
+    </section>
+
+    <section id="resume" class="section">
+      <div class="sec-label">03 — Resume</div>
+      <div class="sec-title">Education &amp; Certifications</div>
+
+      <div class="subhead">Education</div>
+      <div class="timeline">
+        <div class="t-item">
+          <div class="t-date">Bachelor's Degree</div>
+          <div class="t-title">B.Com — Business Analytics</div>
+          <div class="t-org">Tapasya College of Commerce and Management</div>
+          <div class="t-extra">GPA: 8.39 / 10</div>
+        </div>
+      </div>
+
+      <div class="subhead">Certifications</div>
+      <div class="timeline">
+        <div class="t-item">
+          <div class="t-date">Microsoft · via Coursera</div>
+          <div class="t-title">Power BI Data Analyst Professional Certificate</div>
+        </div>
+        <div class="t-item">
+          <div class="t-date">Microsoft · via Coursera</div>
+          <div class="t-title">SQL for Data Analysis</div>
+        </div>
+        <div class="t-item">
+          <div class="t-date">IBM · via Coursera</div>
+          <div class="t-title">Data Analytics Professional Certificate</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="section">
+      <div class="sec-label">04 — Projects</div>
+      <div class="sec-title">Two datasets, worked end to end</div>
+
+      <div class="project">
+        <div class="project-head">
+          <div class="project-title">Customer Shopping Behavior Analysis</div>
+          <a class="project-link" href="https://github.com/mohammedadilalit-del" target="_blank" rel="noopener">View on GitHub →</a>
+        </div>
+        <div class="stat-row">
+          <span class="stat">3,900 records</span>
+          <span class="stat">18 columns</span>
+          <span class="stat">10 business questions</span>
+        </div>
+        <ul>
+          <li>Wrote advanced SQL using CTEs, window functions (ROW_NUMBER, PARTITION BY), and correlated subqueries to surface top-selling products per category and identify above-average spenders driven by discounts.</li>
+          <li>Segmented the full customer base into New, Returning, and Loyal tiers using CASE-based logic, then compared spend and revenue patterns between subscribers and non-subscribers.</li>
+          <li>Cleaned and validated the dataset in Python (Pandas) — resolving missing review ratings and confirming data types across all 18 columns before analysis.</li>
+        </ul>
+      </div>
+
+      <div class="project">
+        <div class="project-head">
+          <div class="project-title">Bank Customer Churn &amp; Credit Risk Analysis</div>
+          <a class="project-link" href="https://github.com/mohammedadilalit-del" target="_blank" rel="noopener">View on GitHub →</a>
+        </div>
+        <div class="stat-row">
+          <span class="stat">Credit Utilization Index</span>
+          <span class="stat">High / Moderate / Low risk tiers</span>
+        </div>
+        <ul>
+          <li>Analyzed bank customer data in SQL Server to uncover behavior patterns, credit utilization trends, and financial risk factors.</li>
+          <li>Built a Credit Utilization Index using CASE-based logic to classify customers into risk tiers, supporting risk-management analysis.</li>
+          <li>Segmented customers by age group, income level, marital status, and card category; calculated average credit limit, utilization ratio, and balance by income group.</li>
+          <li>Built a parallel Python (Pandas, Plotly) analysis on core loan KPIs — total funded amount, amount received, average interest rate, DTI — visualized by month, state, loan term, and purpose.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="contact" class="section" style="border-bottom:none;">
+      <div class="sec-label">05 — Contact</div>
+      <div class="sec-title">Get in touch</div>
+      <div class="contact-grid">
+        <div class="c-card"><span class="k">Email</span><span class="v"><a href="mailto:mohammedadilalit@gmail.com">mohammedadilalit@gmail.com</a></span></div>
+        <div class="c-card"><span class="k">Phone</span><span class="v"><a href="tel:+916301466322">+91 6301466322</a></span></div>
+        <div class="c-card"><span class="k">LinkedIn</span><span class="v"><a href="https://linkedin.com/in/mohammed-adil-ali-315739372" target="_blank" rel="noopener">mohammed-adil-ali</a></span></div>
+        <div class="c-card"><span class="k">GitHub</span><span class="v"><a href="https://github.com/mohammedadilalit-del" target="_blank" rel="noopener">mohammedadilalit-del</a></span></div>
+      </div>
+    </section>
+
+    <footer class="foot">© Mohammed Adil Ali — open to relocation for the right Data Analyst role.</footer>
+
+  </main>
+
+</div>
+
+</body>
+</html>
